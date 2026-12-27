@@ -1,34 +1,33 @@
 import type { Config } from "tailwindcss";
 
+// The colors are set in src/styles.css, once for light and once for dark.
+const color = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: ["./index.html", "./src/**/*.tsx"],
-  darkMode: "class", // Enable class-based dark mode
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
+      colors: {
+        ground: color("ground"),
+        panel: color("panel"),
+        ink: color("ink"),
+        soft: color("soft"),
+        line: color("line"),
+        chip: color("chip"),
+        accent: color("accent"),
+      },
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
+      },
       keyframes: {
-        'slide-in-right': {
-          '0%': { transform: 'translateX(100%)', opacity: '0' },
-          '100%': { transform: 'translateX(0)', opacity: '1' },
-        },
-        'slide-in-left': {
-          '0%': { transform: 'translateX(-100%)', opacity: '0' },
-          '100%': { transform: 'translateX(0)', opacity: '1' },
-        },
-        'slide-in-top': {
-          '0%': { transform: 'translateY(-100%)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
-        'fade-in': {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+        rise: {
+          from: { transform: "translateY(12px)", opacity: "0" },
+          to: { transform: "none", opacity: "1" },
         },
       },
-      animation: {
-        'slide-in-right': 'slide-in-right 1s ease-out',
-        'slide-in-left': 'slide-in-left 1s ease-out',
-        'slide-in-top': 'slide-in-top 1s ease-out',
-        'fade-in': 'fade-in 1s ease-in-out',
-      },
+      animation: { rise: "rise .5s ease-out both" },
     },
   },
   plugins: [],

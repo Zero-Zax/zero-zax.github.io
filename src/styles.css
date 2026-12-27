@@ -1,21 +1,58 @@
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Shows behind the drawn background until it has loaded. */
-html {
-  background-color: #f5f5f5;
-}
-html.dark {
-  background-color: #171a24;
+:root {
+  color-scheme: light;
+  --ground: 240 236 245;
+  --panel: 255 255 255;
+  --ink: 24 18 33;
+  --soft: 84 76 97;
+  --line: 217 208 228;
+  --chip: 236 230 244;
+  --accent: 122 18 192;
 }
 
-/* The section panels slide in from the side. */
+.dark {
+  color-scheme: dark;
+  --ground: 17 14 23;
+  --panel: 27 22 37;
+  --ink: 244 240 249;
+  --soft: 184 175 200;
+  --line: 58 48 76;
+  --chip: 44 35 60;
+  --accent: 205 150 255;
+}
+
+html {
+  background-color: rgb(var(--ground));
+  scroll-behavior: smooth;
+  /* Leaves room for the top bar when a link jumps to a section. */
+  scroll-padding-top: 5.5rem;
+}
+
+/* The page behind an open pop-up stays put. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
-  overflow-x: hidden;
+  color: rgb(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

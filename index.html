@@ -6,10 +6,16 @@
     <title>Zack's Portfolio</title>
     <link rel="icon" href="/favicon.ico" />
     <script>
-      // Keeps the visitor's dark mode choice from page to page.
-      try {
-        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
-      } catch {}
+      // Uses the visitor's last choice, or their device's setting before they've made one.
+      {
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        if (theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      }
     </script>
   </head>
   <body>

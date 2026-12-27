@@ -33,9 +33,9 @@ export type Project = {
   builtWith?: string[];
   /** The main picture. Without one, the card and page show the name. */
   image?: Picture;
-  /** "contain" shows the whole picture on the card, "cover" fills the card. */
+  /** "cover" (the default) fills the card. "contain" is for icons. */
   fit?: "contain" | "cover";
-  /** With "cover", which part to keep when the picture is cropped. */
+  /** Which part to keep when the picture is cropped. */
   show?: "top" | "center" | "bottom";
   /** A short label such as "In progress" or "Team project". */
   status?: string;
@@ -136,7 +136,6 @@ export const groups: ProjectGroup[] = [
           src: "projects/hand-controlled.webp",
           alt: "Rocket League running next to webcam windows with both hands tracked",
         },
-        fit: "cover",
         show: "bottom",
         facts: [
           { label: "Type", value: "Personal project" },
@@ -205,7 +204,6 @@ export const groups: ProjectGroup[] = [
           caption:
             "A right-click menu, the keyboard with its extra keys, and a desktop app filling the phone. Taken on an Android emulator.",
         },
-        fit: "cover",
         status: "In progress",
         facts: [
           { label: "Type", value: "Personal project" },
@@ -268,7 +266,6 @@ export const groups: ProjectGroup[] = [
           caption:
             "The number templates it uses to read one weapon's ammo counter, averaged from real frames.",
         },
-        fit: "cover",
         status: "In progress",
         facts: [
           { label: "Type", value: "Personal project" },
@@ -317,6 +314,7 @@ export const groups: ProjectGroup[] = [
         tags: ["Flutter", "Dart", "SQLite"],
         builtWith: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite"],
         image: { src: "projects/snazzy.webp", alt: "The SnazZy app icon" },
+        fit: "contain",
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "Runs on", value: "Android" },
@@ -371,7 +369,6 @@ export const groups: ProjectGroup[] = [
           alt: "A black desktop with a large block clock over a line-drawn sun and grid",
           caption: "The clock scene on the main monitor.",
         },
-        fit: "cover",
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "Runs on", value: "Arch Linux with Hyprland" },
@@ -425,6 +422,7 @@ export const groups: ProjectGroup[] = [
           "An automation bot that streamlines product selection across multiple platforms, with AI built in and Discord as its interface.",
         tags: ["Discord", "AI"],
         image: { src: "projects/botathan.webp", alt: "Botathan's Discord profile" },
+        fit: "contain",
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "Source", value: "Closed" },
@@ -443,14 +441,13 @@ export const groups: ProjectGroup[] = [
         name: "This Website",
         summary: "The portfolio site you are currently viewing.",
         intro:
-          "Built with Preact and Tailwind, with a live triangle-mesh background, responsive layout and dark mode.",
+          "Built with Preact and Tailwind, with a live background of shaded triangles, responsive layout and dark mode.",
         tags: ["TypeScript", "Preact", "Tailwind"],
         builtWith: ["TypeScript", "Preact", "Tailwind", "Vite", "Delaunator", "GitHub Actions"],
         image: {
           src: "projects/website.webp",
-          alt: "The top of this site, with a photo and the technologies list",
+          alt: "The top of this site in dark mode, with a name, a photo and a background of shaded triangles",
         },
-        fit: "cover",
         show: "top",
         facts: [
           { label: "Type", value: "Personal project" },
@@ -461,7 +458,7 @@ export const groups: ProjectGroup[] = [
           {
             title: "The background",
             text: [
-              "The mesh behind this page isn't a picture. The site scatters points, joins them into triangles with an algorithm called Delaunay triangulation, and lets them drift slowly. It's different every time you load the page.",
+              "The surface behind this page isn't a picture. The site scatters points, joins them into triangles with an algorithm called Delaunay triangulation, and slowly raises and lowers them. Each face is shaded by how it tilts, and a warm light follows your pointer. It's different every time you load the page.",
             ],
           },
           {
@@ -497,7 +494,6 @@ export const groups: ProjectGroup[] = [
           alt: "Class diagram: a crawler system that owns one source, uses an analyzer and owns many sinks",
           caption: "The main parts and how they connect.",
         },
-        fit: "cover",
         show: "top",
         facts: [
           { label: "Type", value: "Solo project" },
@@ -552,7 +548,6 @@ Exported to: selected.json`,
           alt: "Three SideQuest screens: a map of nearby quests, the Explore radar and a quest's page",
           caption: "Nearby quests, Explore and a quest's page, from our redesigned Figma prototype.",
         },
-        fit: "cover",
         status: "Team project",
         stats: [
           { value: "4", label: "study sessions" },

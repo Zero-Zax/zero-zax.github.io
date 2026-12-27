@@ -1,106 +1,85 @@
-import { NameTile, panel, Status, Tags } from "./parts";
-import { asset, projectHref } from "./paths";
+import { useState } from "preact/hooks";
+import { Cover, Heading, panel, plainButton, primaryButton, Stats, Status, Tags } from "./parts";
+import { projectHref } from "./paths";
+import ProjectPopup from "./ProjectPopup";
 import { featured, groups, type Project } from "./projects";
 
-const heading = "text-3xl font-bold text-center mb-2 text-gray-800 dark:text-gray-200";
-const crop = { top: "object-top", center: "", bottom: "object-bottom" };
+type Open = (project: Project) => void;
 
-function Card({ project }: { project: Project }) {
+/**
+ * Opens the project's pop-up. It is a real link to the project's page, so
+ * opening it in a new tab works, and so does the page without scripts.
+ */
+function OpenLink({ project, onOpen, class: classes }: { project: Project; onOpen: Open; class: string }) {
   return (
-    <article class="group relative flex flex-col bg-white/70 backdrop-blur-md rounded-lg shadow-md dark:bg-gray-800/70 transition hover:shadow-lg hover:-translate-y-0.5 focus-within:outline focus-within:outline-2 focus-within:outline-[#a020f0] overflow-hidden">
-      <div class="w-full h-48 md:h-60 bg-gray-100 dark:bg-gray-900/60">
-        {project.image
-          ? (
-            <img
-              src={asset(project.image.src)}
-              alt=""
-              loading="lazy"
-              class={`w-full h-full ${
-                project.fit === "cover"
-                  ? `object-cover ${crop[project.show ?? "center"]}`
-                  : "object-contain p-2"
-              }`}
-            />
-          )
-          : <NameTile name={project.name} />}
+    <a
+      href={projectHref(project)}
+      aria-haspopup="dialog"
+      class={classes}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onOpen(project);
+      }}
+    >
+      {project.name}
+    </a>
+  );
+}
+
+/** A wide card has its picture beside the text, for a group with one project. */
+function Card({ project, wide, onOpen }: { project: Project; wide?: boolean; onOpen: Open }) {
+  return (
+    <article
+      class={`relative flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-accent focus-within:border-accent ${
+        wide ? "md:grid md:grid-cols-2" : ""
+      } ${panel}`}
+    >
+      <div class={`w-full h-52 bg-chip ${wide ? "md:h-72" : ""}`}>
+        <Cover project={project} />
       </div>
-      <div class="flex flex-col flex-grow gap-2 p-4 w-full">
-        <div class="flex items-start justify-between gap-2">
-          <h4 class="text-lg font-bold leading-tight text-black dark:text-white">
-            {/* The link covers the whole card, so a click anywhere opens the page. */}
-            <a
-              href={projectHref(project)}
-              class="focus:outline-none after:absolute after:inset-0 after:content-['']"
-            >
-              {project.name}
-            </a>
+      <div class={`flex flex-col flex-grow gap-3 p-5 ${wide ? "md:p-8 md:justify-center" : ""}`}>
+        <div class="flex items-start justify-between gap-3">
+          <h4 class="font-mono text-lg font-bold leading-tight">
+            {/* The link covers the whole card, so a click anywhere opens it. */}
+            <OpenLink project={project} onOpen={onOpen} class="after:absolute after:inset-0 after:content-['']" />
           </h4>
           {project.status && <Status>{project.status}</Status>}
         </div>
-        <p class="font-medium text-gray-800 dark:text-gray-200">
-          {project.summary}
-        </p>
-        <p class="text-sm text-gray-700 dark:text-gray-300">
-          {project.intro}
-        </p>
-        <div class="flex flex-col gap-3 mt-auto pt-1">
+        <p class="font-semibold">{project.summary}</p>
+        <p class="text-sm text-soft leading-relaxed">{project.intro}</p>
+        <div class={wide ? "pt-1" : "mt-auto pt-1"}>
           <Tags tags={project.tags} />
-          <span
-            aria-hidden="true"
-            class="text-sm font-semibold underline-offset-4 group-hover:underline text-[#7a12c0] dark:text-[#d29bff]"
-          >
-            See the project
-          </span>
         </div>
       </div>
     </article>
   );
 }
 
-function Featured({ project }: { project: Project }) {
+function Featured({ project, onOpen }: { project: Project; onOpen: Open }) {
   return (
-    <article class="overflow-hidden rounded-lg shadow-md bg-[#171a24] text-white">
-      {project.image && (
-        <a href={projectHref(project)} tabIndex={-1} aria-hidden="true">
-          <img
-            src={asset(project.image.src)}
-            alt=""
-            class="w-full h-52 sm:h-72 md:h-80 object-cover object-[50%_20%]"
-          />
-        </a>
-      )}
-      <div class="flex flex-col gap-4 p-5 md:p-7">
-        <div class="flex items-center gap-3">
-          <h4 class="text-4xl font-bold">{project.name}</h4>
+    <article class={`grid md:grid-cols-[1.25fr_1fr] overflow-hidden ${panel}`}>
+      <div class="relative h-60 sm:h-80 md:h-auto md:min-h-[400px] bg-[#15101f]">
+        <div class="absolute inset-0">
+          <Cover project={project} eager />
+        </div>
+      </div>
+      <div class="flex flex-col justify-center gap-4 p-6 md:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="font-mono text-4xl font-bold">
+            <OpenLink project={project} onOpen={onOpen} class="hover:text-accent transition-colors" />
+          </h3>
           {project.status && <Status>{project.status}</Status>}
         </div>
-        <p class="text-lg">{project.summary}</p>
-        <p class="text-gray-300">{project.intro}</p>
-        <dl class="flex flex-wrap gap-x-8 gap-y-3">
-          {project.stats?.map((stat) => (
-            <div key={stat.label} class="flex flex-col-reverse">
-              <dt class="text-sm text-gray-300">{stat.label}</dt>
-              <dd class="text-3xl font-bold">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href={projectHref(project)}
-            class="px-4 py-2 rounded-lg font-medium bg-[#7a12c0] hover:bg-[#8f1ddb] text-white transition"
-          >
-            See the project
-          </a>
+        <p class="text-lg font-semibold">{project.summary}</p>
+        <p class="text-soft leading-relaxed">{project.intro}</p>
+        <Stats project={project} />
+        <Tags tags={project.tags} />
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href={projectHref(project)} class={primaryButton}>Open the full page</a>
           {project.links?.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              class="px-4 py-2 rounded-lg font-medium border border-white/40 hover:bg-white/10 text-white transition"
-            >
-              {link.label}
-            </a>
+            <a key={link.href} href={link.href} class={plainButton}>{link.label}</a>
           ))}
-          <Tags tags={project.tags} onDark />
         </div>
       </div>
     </article>
@@ -108,31 +87,32 @@ function Featured({ project }: { project: Project }) {
 }
 
 export default function ProjectsSection() {
+  const [selected, setSelected] = useState<Project | null>(null);
+
   return (
-    <div
-      id="projects"
-      class="flex flex-col items-center gap-8 max-w-[900px] w-[95%] animate-slide-in-left py-8"
-    >
-      <section class="w-full">
-        <h3 class={heading}>Projects</h3>
-        <div class={panel}>
-          <Featured project={featured} />
-        </div>
-      </section>
+    <section class="flex flex-col gap-6">
+      <Heading id="projects">Projects</Heading>
+      <Featured project={featured} onOpen={setSelected} />
 
       {groups.map((group) => (
-        <section key={group.title} class="w-full">
-          <h3 class={heading}>{group.title}</h3>
-          {/* An odd card out sits in the middle of its row. */}
-          <div class={`flex flex-wrap justify-center gap-3 ${panel}`}>
+        <div key={group.title} class="flex flex-col gap-4 pt-6">
+          <h3 class="font-mono text-xl font-bold">{group.title}</h3>
+          <div class={`grid gap-5 ${group.projects.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
             {group.projects.map((project) => (
-              <div key={project.slug} class="flex w-full sm:w-[calc(50%-0.375rem)] [&>*]:w-full">
-                <Card project={project} />
-              </div>
+              <Card
+                key={project.slug}
+                project={project}
+                wide={group.projects.length === 1}
+                onOpen={setSelected}
+              />
             ))}
           </div>
-        </section>
+        </div>
       ))}
-    </div>
+
+      {selected && (
+        <ProjectPopup key={selected.slug} project={selected} onClose={() => setSelected(null)} />
+      )}
+    </section>
   );
 }

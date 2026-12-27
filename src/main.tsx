@@ -1,5 +1,5 @@
 import { hydrate, render } from "preact";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import Home from "./Home";
 import ProjectPage from "./ProjectPage";
 import { isPreview, projectAt, projectHref } from "./paths";
@@ -19,11 +19,15 @@ function Preview() {
     addEventListener("hashchange", change);
     return () => removeEventListener("hashchange", change);
   }, []);
+  // Contact is on every page, so its link leaves the page as it is.
+  const page = useRef(hash);
+  if (hash !== "#contact") page.current = hash;
   useEffect(() => {
-    if (hash === "#projects") document.getElementById("projects")?.scrollIntoView();
-    else scrollTo(0, 0);
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else scrollTo({ top: 0, behavior: "instant" });
   }, [hash]);
-  return <Page address={hash} />;
+  return <Page address={page.current} />;
 }
 
 if (typeof window !== "undefined") {

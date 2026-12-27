@@ -8,7 +8,9 @@ export const isPreview = import.meta.env.MODE === "preview";
 export const asset = (file: string) => import.meta.env.BASE_URL + file;
 
 export const homeHref = isPreview ? "#home" : "/";
-export const projectsHref = isPreview ? "#projects" : "/#projects";
+/** A part of the home page: projects, technologies or contact. */
+export const sectionHref = (id: string) =>
+  id === "contact" || isPreview ? `#${id}` : `/#${id}`;
 export const projectHref = (project: Project) =>
   isPreview ? `#${project.slug}` : `/projects/${project.slug}/`;
 
