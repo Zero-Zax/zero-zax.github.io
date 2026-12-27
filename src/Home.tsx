@@ -20,7 +20,7 @@ export default function Home() {
             <img
               src="icons/headshot.webp"
               alt="Zack's Headshot"
-              class="w-[265px] h-[200px] rounded-[10px] object-cover border-2 border-gray-300"
+              class="w-[265px] h-[200px] rounded-[10px] object-cover object-[50%_25%] border-2 border-gray-300"
             />
             {/* Text */}
             <div class="flex flex-col justify-center items-end w-full text-right">
