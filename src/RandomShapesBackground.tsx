@@ -18,7 +18,7 @@ export default function RandomShapesBackground() {
   const dotsRef = useRef<SVGCircleElement[]>([]);
   const chalkTrianglesRef = useRef<SVGPolygonElement[]>([]);
   const seedRef = useRef<number>(Math.floor(Math.random() * 1000000));
-  const cursorPos = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const cursorPos = useRef<{ x: number; y: number }>({ x: -9999, y: -9999 });
   let animationFrame: number | null = null;
 
   const initializePointsAndTriangles = (seed: number) => {

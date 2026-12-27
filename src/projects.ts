@@ -13,6 +13,8 @@ export type Project = {
   image?: string;
   /** "contain" shows the whole picture, "cover" fills the card with it. */
   fit?: "contain" | "cover";
+  /** With "cover", which part to keep when the picture is cropped. */
+  show?: "center" | "bottom";
   /** A short label such as "In progress" or "Team project". */
   status?: string;
   stats?: { value: string; label: string }[];
@@ -86,6 +88,7 @@ export const groups: ProjectGroup[] = [
         tags: ["Python", "MediaPipe", "OpenCV"],
         image: "projects/hand-controlled.webp",
         fit: "cover",
+        show: "bottom",
         links: [
           {
             label: "GitHub repository",

@@ -4,13 +4,17 @@ import { featured, groups, type Project } from "./projects";
 const heading = "text-3xl font-bold text-center mb-2 text-gray-800 dark:text-gray-200";
 const panel = "p-4 bg-white/70 backdrop-blur-md rounded-2xl shadow-md w-full dark:bg-gray-800/70";
 
-function Tags({ tags }: { tags: string[] }) {
+function Tags({ tags, onDark }: { tags: string[]; onDark?: boolean }) {
   return (
     <ul class="flex flex-wrap gap-1.5">
       {tags.map((tag) => (
         <li
           key={tag}
-          class="px-2 py-0.5 text-xs font-medium rounded bg-gray-200/80 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+          class={`px-2 py-0.5 text-xs font-medium rounded ${
+            onDark
+              ? "bg-white/15 text-white"
+              : "bg-gray-200/80 text-gray-700 dark:bg-gray-700 dark:text-gray-200"
+          }`}
         >
           {tag}
         </li>
@@ -47,7 +51,7 @@ function NameTile({ name }: { name: string }) {
           stroke="#a020f0"
           stroke-width="2.5"
           stroke-linejoin="round"
-          d="M290 90 340 150 270 180Z"
+          d="M340 150 400 190 330 220Z"
         />
       </svg>
       <span class="relative px-4 text-center text-2xl md:text-3xl font-bold text-white">
@@ -68,7 +72,9 @@ function Card({ project, onOpen }: { project: Project; onOpen: () => void }) {
               alt=""
               loading="lazy"
               class={`w-full h-full ${
-                project.fit === "cover" ? "object-cover" : "object-contain p-2"
+                project.fit === "cover"
+                  ? `object-cover ${project.show === "bottom" ? "object-bottom" : ""}`
+                  : "object-contain p-2"
               }`}
             />
           )
@@ -144,7 +150,7 @@ function Featured({ project }: { project: Project }) {
               {link.label}
             </a>
           ))}
-          <Tags tags={project.tags} />
+          <Tags tags={project.tags} onDark />
         </div>
       </div>
     </article>
