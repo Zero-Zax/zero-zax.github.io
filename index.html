@@ -4,11 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zack's Portfolio</title>
-    <meta
-      name="description"
-      content="Zack Kingston's portfolio: Roblox games, apps and developer tools."
-    />
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
+    <script>
+      // Keeps the visitor's dark mode choice from page to page.
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

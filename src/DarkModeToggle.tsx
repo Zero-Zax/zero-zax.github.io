@@ -1,3 +1,4 @@
+import { asset } from "./paths";
 import { useSignal } from "@preact/signals";
 import { useEffect } from "preact/hooks";
 
@@ -17,6 +18,11 @@ export default function DarkModeToggle() {
         document.documentElement.classList.add("dark");
       } else {
         document.documentElement.classList.remove("dark");
+      }
+      try {
+        localStorage.setItem("theme", isDarkMode.value ? "dark" : "light");
+      } catch {
+        // Private windows may not allow it. The switch still works on this page.
       }
     }
   };
@@ -39,13 +45,13 @@ export default function DarkModeToggle() {
           >
             {isDarkMode.value ? (
               <img
-                src="icons/moon.png"
+                src={asset("icons/moon.png")}
                 alt=""
                 class="w-3.5 h-3.5 "
               />
             ) : (
               <img
-                src="icons/sun.png"
+                src={asset("icons/sun.png")}
                 alt=""
                 class="w-3.5 h-3.5"
               />
