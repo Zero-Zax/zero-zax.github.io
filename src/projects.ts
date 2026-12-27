@@ -49,37 +49,6 @@ export const groups: ProjectGroup[] = [
     title: "Games",
     projects: [
       {
-        name: "Heaven or Hell",
-        summary: "A Roblox horror game about judging souls on the night shift.",
-        details: [
-          "You're the night clerk at the Department of Final Dispositions. Souls arrive by tube, a terminal types out each life, and you decide between Heaven and Hell.",
-          "After each verdict, the game is designed to show how other players judged the same soul.",
-        ],
-        tags: ["Roblox Studio", "Luau", "React-Lua", "Rojo"],
-        image: "projects/heaven-or-hell.webp",
-        fit: "cover",
-        status: "In progress",
-      },
-      {
-        name: "Reign",
-        summary: "A Roblox fighting system with parries, combos and four styles.",
-        details: [
-          "The server decides every hit, and the player's own screen predicts the result so attacks feel instant.",
-          "Lag compensation rewinds both position and defense, so a parry that looked right on your screen counts as a parry.",
-        ],
-        tags: ["Roblox Studio", "Luau", "Rojo", "Lune tests"],
-        status: "In progress",
-      },
-      {
-        name: "partystealer",
-        summary: "A Roblox game about wrecking a party before you leave it.",
-        details: [
-          "Players slip into a party and try to mess it up with pranks before they head out.",
-        ],
-        tags: ["Roblox Studio", "Luau"],
-        status: "In progress",
-      },
-      {
         name: "Hand Controlled Rocket League",
         summary: "Play Rocket League with your hands and a webcam.",
         details: [

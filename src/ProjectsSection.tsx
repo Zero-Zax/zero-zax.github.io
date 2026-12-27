@@ -225,7 +225,12 @@ export default function ProjectsSection() {
       {groups.map((group) => (
         <section key={group.title} class="w-full">
           <h3 class={heading}>{group.title}</h3>
-          <div class={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${panel}`}>
+          {/* A card on its own sits in the middle of its panel. */}
+          <div
+            class={`grid grid-cols-1 gap-3 ${
+              group.projects.length === 1 ? "sm:grid-cols-[50%] justify-center" : "sm:grid-cols-2"
+            } ${panel}`}
+          >
             {group.projects.map((project) => (
               <Card
                 key={project.name}
