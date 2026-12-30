@@ -51,7 +51,7 @@ export function Cover({ project, eager }: { project: Project; eager?: boolean })
   if (!project.image) return <NameTile name={project.name} />;
   return (
     <img
-      src={asset(project.cover ?? project.image.src)}
+      src={asset(project.image.src)}
       alt=""
       loading={eager ? "eager" : "lazy"}
       class={`w-full h-full ${

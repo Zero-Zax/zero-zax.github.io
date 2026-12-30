@@ -33,8 +33,6 @@ export type Project = {
   builtWith?: string[];
   /** The main picture. Without one, the card and page show the name. */
   image?: Picture;
-  /** A different picture for the list and the pop-up, a file in public/projects. */
-  cover?: string;
   /** "cover" (the default) fills the card. "contain" is for icons. */
   fit?: "contain" | "cover";
   /** Which part to keep when the picture is cropped. */
@@ -201,12 +199,11 @@ export const groups: ProjectGroup[] = [
           "Tailscale",
         ],
         image: {
-          src: "projects/zdesk.webp",
-          alt: "Three ZDesk screens: a right-click menu, the phone keyboard with extra keys, and a desktop app filling the phone",
+          src: "projects/zdesk-app.webp",
+          alt: "Three ZDesk screens: the list of windows and apps on the PC, the switcher for apps on the phone, and the pairing screen",
           caption:
-            "A right-click menu, the keyboard with its extra keys, and a desktop app filling the phone. Taken on an Android emulator.",
+            "The app's own screens: your PC's windows and apps, the switcher, and pairing. The PC and its windows here are sample data.",
         },
-        cover: "projects/zdesk-icon.svg",
         status: "In progress",
         facts: [
           { label: "Type", value: "Personal project" },
@@ -248,6 +245,12 @@ export const groups: ProjectGroup[] = [
           },
         ],
         gallery: [
+          {
+            src: "projects/zdesk.webp",
+            alt: "Three ZDesk screens: a right-click menu, the phone keyboard with extra keys, and a desktop app filling the phone",
+            caption:
+              "PC apps on the phone: a right-click menu, the keyboard with its extra keys, and an app filling the screen. Taken on an Android emulator.",
+          },
           {
             src: "projects/zdesk-split.webp",
             alt: "Two terminal windows side by side with a blue divider between them",
@@ -316,8 +319,11 @@ export const groups: ProjectGroup[] = [
           "Reads EPUB and TXT files with bookmarks, highlights, themes and an optional page curl. There's no account, and everything stays on the device.",
         tags: ["Flutter", "Dart", "SQLite"],
         builtWith: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite"],
-        image: { src: "projects/snazzy.webp", alt: "The SnazZy app icon" },
-        fit: "contain",
+        image: {
+          src: "projects/snazzy-app.webp",
+          alt: "SnazZy's library of six classic books, beside Alice's Adventures in Wonderland open as a two-page spread",
+          caption: "The library, and a two-page spread on a wide screen, with public-domain books.",
+        },
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "Runs on", value: "Android" },
@@ -346,6 +352,13 @@ export const groups: ProjectGroup[] = [
               "The app is Flutter, with books, reading positions and notes kept in a SQLite database on the device. EPUB books are really small websites inside a zip file, so pages are drawn in an embedded web view that the app controls.",
               "This is the second version. The first was written in Kotlin, and I rebuilt it in Flutter.",
             ],
+          },
+        ],
+        gallery: [
+          {
+            src: "projects/snazzy-dark.webp",
+            alt: "SnazZy's library and a page of Alice's Adventures in Wonderland in the dark theme",
+            caption: "The same library and a page in the dark theme.",
           },
         ],
       },
