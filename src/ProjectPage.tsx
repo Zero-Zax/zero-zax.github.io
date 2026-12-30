@@ -1,5 +1,5 @@
 import Layout from "./Layout";
-import { NameTile, panel, primaryButton, Stats, Status, Tags } from "./parts";
+import { NameTile, plainButton, primaryButton, Stats, Status, Tags } from "./parts";
 import { asset, projectHref, sectionHref } from "./paths";
 import { allProjects, type Picture, type Project, type Section } from "./projects";
 
@@ -10,7 +10,7 @@ function Figure({ picture, first }: { picture: Picture; first?: boolean }) {
         src={asset(picture.src)}
         alt={picture.alt}
         loading={first ? "eager" : "lazy"}
-        class="w-full h-auto max-h-[680px] object-contain rounded-xl bg-[#15101f]"
+        class="w-full h-auto border border-line"
       />
       {picture.caption && <figcaption class="text-sm text-soft">{picture.caption}</figcaption>}
     </figure>
@@ -23,7 +23,7 @@ function Point({ children }: { children: string }) {
   if (colon < 0) return <li>{children}</li>;
   return (
     <li>
-      <strong class="font-semibold text-ink">{children.slice(0, colon + 1)}</strong>
+      <strong class="font-semibold">{children.slice(0, colon + 1)}</strong>
       {children.slice(colon + 1)}
     </li>
   );
@@ -32,19 +32,19 @@ function Point({ children }: { children: string }) {
 function Block({ section }: { section: Section }) {
   return (
     <section class="flex flex-col gap-3">
-      <h2 class="font-mono text-xl font-bold">{section.title}</h2>
+      <h2 class="font-mono text-lg font-semibold">{section.title}</h2>
       {section.text?.map((paragraph) => (
-        <p key={paragraph} class="text-soft leading-relaxed">{paragraph}</p>
+        <p key={paragraph} class="leading-relaxed">{paragraph}</p>
       ))}
       {section.list && (
-        <ul class="list-disc pl-5 flex flex-col gap-2 text-soft leading-relaxed marker:text-accent">
+        <ul class="list-disc pl-5 flex flex-col gap-2 leading-relaxed marker:text-soft">
           {section.list.map((item) => <Point key={item}>{item}</Point>)}
         </ul>
       )}
       {section.output && (
         <pre
           tabIndex={0}
-          class="overflow-x-auto rounded-xl p-4 font-mono text-[13px] leading-relaxed bg-[#15101f] text-[#f4f0f9]"
+          class="overflow-x-auto border border-line p-4 font-mono text-[13px] leading-relaxed bg-black text-cream"
         >
           {section.output}
         </pre>
@@ -61,33 +61,33 @@ export default function ProjectPage({ project }: { project: Project }) {
 
   return (
     <Layout>
-      <div class="flex flex-col gap-5 pt-6 pb-20 animate-rise">
+      <div class="flex flex-col gap-5 pt-6 pb-16">
         <a
           href={sectionHref("projects")}
-          class="self-start py-2 font-mono text-sm font-bold underline-offset-4 hover:underline"
+          class="self-start py-2 font-mono text-sm underline-offset-4 hover:underline"
         >
           ← All projects
         </a>
 
-        <article class={`flex flex-col gap-9 p-5 md:p-10 ${panel}`}>
+        <article class="flex flex-col gap-9">
           <header class="flex flex-col sm:flex-row sm:items-center gap-6">
             {icon && (
               <img
                 src={asset(icon.src)}
                 alt={icon.alt}
-                class="w-32 h-32 object-contain rounded-xl"
+                class="w-32 h-32 object-contain"
               />
             )}
             <div class="flex flex-col gap-4">
               <div class="flex flex-wrap items-center gap-3">
-                <h1 class="font-mono text-3xl md:text-5xl font-bold leading-tight">{project.name}</h1>
+                <h1 class="font-mono text-3xl md:text-4xl font-semibold leading-tight">{project.name}</h1>
                 {project.status && <Status>{project.status}</Status>}
               </div>
-              <p class="text-lg md:text-xl">{project.summary}</p>
+              <p class="text-lg">{project.summary}</p>
               {project.links && (
                 <div class="flex flex-wrap gap-3">
-                  {project.links.map((link) => (
-                    <a key={link.href} href={link.href} class={primaryButton}>{link.label}</a>
+                  {project.links.map((link, index) => (
+                    <a key={link.href} href={link.href} class={index ? plainButton : primaryButton}>{link.label}</a>
                   ))}
                 </div>
               )}
@@ -95,7 +95,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           </header>
 
           {!project.image && (
-            <div class="h-56 md:h-80 rounded-xl overflow-hidden" aria-hidden="true">
+            <div class="h-56 md:h-80 border border-line" aria-hidden="true">
               <NameTile name={project.name} />
             </div>
           )}
@@ -125,7 +125,7 @@ export default function ProjectPage({ project }: { project: Project }) {
 
           {project.gallery && (
             <section class="flex flex-col gap-4">
-              <h2 class="font-mono text-xl font-bold">More pictures</h2>
+              <h2 class="font-mono text-lg font-semibold">More pictures</h2>
               <div class={`grid gap-6 ${project.gallery.length > 1 ? "sm:grid-cols-2" : ""}`}>
                 {project.gallery.map((picture) => <Figure key={picture.src} picture={picture} />)}
               </div>
@@ -133,17 +133,15 @@ export default function ProjectPage({ project }: { project: Project }) {
           )}
         </article>
 
-        <nav aria-label="Other projects" class="grid sm:grid-cols-2 gap-5">
+        <nav aria-label="Other projects" class="grid sm:grid-cols-2 gap-5 mt-8 pt-6 border-t border-line">
           {[previous, next].map((other, index) => (
             <a
               key={other.slug}
               href={projectHref(other)}
-              class={`flex flex-col gap-1 p-5 hover:border-accent transition-colors ${panel} ${
-                index ? "sm:text-right" : ""
-              }`}
+              class={`group flex flex-col gap-1 ${index ? "sm:text-right" : ""}`}
             >
               <span class="text-sm text-soft">{index ? "Next" : "Previous"}</span>
-              <span class="font-mono font-bold">{other.name}</span>
+              <span class="font-mono font-semibold underline-offset-4 group-hover:underline">{other.name}</span>
             </a>
           ))}
         </nav>

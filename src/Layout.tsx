@@ -1,5 +1,4 @@
 import type { ComponentChildren } from "preact";
-import Background from "./Background";
 import { homeHref, sectionHref } from "./paths";
 import ThemeSwitch from "./ThemeSwitch";
 
@@ -10,11 +9,11 @@ const contact = [
 ];
 
 function TopBar() {
-  const link = "py-2 text-soft hover:text-ink transition-colors";
+  const link = "py-2 hover:text-cream-bright hover:underline underline-offset-4";
   return (
-    <header class="sticky top-0 z-40 border-b border-line bg-panel/90 backdrop-blur-md">
-      <div class="flex items-center gap-4 sm:gap-7 max-w-[1080px] mx-auto px-4 h-16 font-mono text-sm">
-        <a href={homeHref} class="mr-auto py-2 text-base font-bold whitespace-nowrap">
+    <header class="sticky top-0 z-40 bg-black text-cream dark:border-b border-line">
+      <div class="flex items-center gap-4 sm:gap-7 max-w-[1040px] mx-auto px-4 h-14 font-mono text-sm">
+        <a href={homeHref} class="mr-auto py-2 font-semibold whitespace-nowrap text-cream-bright">
           Zack<span class="hidden sm:inline"> Kingston</span>
         </a>
         <nav aria-label="Main" class="flex items-center gap-4 sm:gap-7">
@@ -30,11 +29,15 @@ function TopBar() {
 
 function Footer() {
   return (
-    <footer id="contact" class="border-t border-line bg-panel/90">
-      <div class="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-3 max-w-[1080px] mx-auto px-4 py-8">
-        <p class="mr-auto font-mono font-bold">Get in touch</p>
+    <footer id="contact" class="bg-black text-cream dark:border-t border-line">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-3 max-w-[1040px] mx-auto px-4 py-9">
+        <p class="mr-auto font-mono font-semibold text-cream-bright">Get in touch</p>
         {contact.map((item) => (
-          <a key={item.href} href={item.href} class="text-soft hover:text-ink underline underline-offset-4 decoration-line">
+          <a
+            key={item.href}
+            href={item.href}
+            class="underline underline-offset-4 decoration-cream-dim hover:decoration-cream"
+          >
             {item.label}
           </a>
         ))}
@@ -43,14 +46,13 @@ function Footer() {
   );
 }
 
-/** The top bar, footer and background that every page shares. */
+/** The top bar and footer that every page shares. */
 export default function Layout({ children }: { children: ComponentChildren }) {
   return (
     <div class="flex flex-col min-h-screen font-sans">
       <TopBar />
-      <main class="flex-grow w-full max-w-[1080px] mx-auto px-4">{children}</main>
+      <main class="flex-grow w-full max-w-[1040px] mx-auto px-4">{children}</main>
       <Footer />
-      <Background />
     </div>
   );
 }

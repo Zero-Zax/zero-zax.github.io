@@ -1,5 +1,5 @@
 import { useState } from "preact/hooks";
-import { Cover, Heading, panel, plainButton, primaryButton, Stats, Status, Tags } from "./parts";
+import { Cover, Heading, plainButton, primaryButton, Stats, Status, Tags } from "./parts";
 import { projectHref } from "./paths";
 import ProjectPopup from "./ProjectPopup";
 import { featured, groups, type Project } from "./projects";
@@ -27,30 +27,27 @@ function OpenLink({ project, onOpen, class: classes }: { project: Project; onOpe
   );
 }
 
-/** A wide card has its picture beside the text, for a group with one project. */
-function Card({ project, wide, onOpen }: { project: Project; wide?: boolean; onOpen: Open }) {
+function Row({ project, onOpen }: { project: Project; onOpen: Open }) {
   return (
-    <article
-      class={`relative flex flex-col overflow-hidden transition hover:-translate-y-1 hover:border-accent focus-within:border-accent ${
-        wide ? "md:grid md:grid-cols-2" : ""
-      } ${panel}`}
-    >
-      <div class={`w-full h-52 bg-chip ${wide ? "md:h-72" : ""}`}>
+    <article class="group relative grid sm:grid-cols-[240px_minmax(0,1fr)] md:grid-cols-[300px_minmax(0,1fr)] gap-x-7 gap-y-4 py-6 border-t border-line">
+      <div class="h-48 sm:h-[150px] md:h-[180px] border border-line bg-raised">
         <Cover project={project} />
       </div>
-      <div class={`flex flex-col flex-grow gap-3 p-5 ${wide ? "md:p-8 md:justify-center" : ""}`}>
-        <div class="flex items-start justify-between gap-3">
-          <h4 class="font-mono text-lg font-bold leading-tight">
-            {/* The link covers the whole card, so a click anywhere opens it. */}
-            <OpenLink project={project} onOpen={onOpen} class="after:absolute after:inset-0 after:content-['']" />
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h4 class="font-mono text-lg font-semibold">
+            {/* The link covers the whole row, so a click anywhere opens it. */}
+            <OpenLink
+              project={project}
+              onOpen={onOpen}
+              class="underline-offset-4 group-hover:underline after:absolute after:inset-0 after:content-['']"
+            />
           </h4>
           {project.status && <Status>{project.status}</Status>}
         </div>
         <p class="font-semibold">{project.summary}</p>
-        <p class="text-sm text-soft leading-relaxed">{project.intro}</p>
-        <div class={wide ? "pt-1" : "mt-auto pt-1"}>
-          <Tags tags={project.tags} />
-        </div>
+        <p class="max-w-[40rem] leading-relaxed">{project.intro}</p>
+        <Tags tags={project.tags} />
       </div>
     </article>
   );
@@ -58,21 +55,19 @@ function Card({ project, wide, onOpen }: { project: Project; wide?: boolean; onO
 
 function Featured({ project, onOpen }: { project: Project; onOpen: Open }) {
   return (
-    <article class={`grid md:grid-cols-[1.25fr_1fr] overflow-hidden ${panel}`}>
-      <div class="relative h-60 sm:h-80 md:h-auto md:min-h-[400px] bg-[#15101f]">
-        <div class="absolute inset-0">
-          <Cover project={project} eager />
-        </div>
+    <article class="grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-x-8 gap-y-5 items-center">
+      <div class="aspect-[16/9] border border-line">
+        <Cover project={project} eager />
       </div>
-      <div class="flex flex-col justify-center gap-4 p-6 md:p-8">
+      <div class="flex flex-col gap-4">
         <div class="flex flex-wrap items-center gap-3">
-          <h3 class="font-mono text-4xl font-bold">
-            <OpenLink project={project} onOpen={onOpen} class="hover:text-accent transition-colors" />
+          <h3 class="font-mono text-2xl font-semibold">
+            <OpenLink project={project} onOpen={onOpen} class="underline-offset-4 hover:underline" />
           </h3>
           {project.status && <Status>{project.status}</Status>}
         </div>
-        <p class="text-lg font-semibold">{project.summary}</p>
-        <p class="text-soft leading-relaxed">{project.intro}</p>
+        <p class="font-semibold">{project.summary}</p>
+        <p class="leading-relaxed">{project.intro}</p>
         <Stats project={project} />
         <Tags tags={project.tags} />
         <div class="flex flex-wrap gap-3 pt-1">
@@ -90,21 +85,16 @@ export default function ProjectsSection() {
   const [selected, setSelected] = useState<Project | null>(null);
 
   return (
-    <section class="flex flex-col gap-6">
+    <section class="flex flex-col gap-7 py-14 border-t border-line">
       <Heading id="projects">Projects</Heading>
       <Featured project={featured} onOpen={setSelected} />
 
       {groups.map((group) => (
-        <div key={group.title} class="flex flex-col gap-4 pt-6">
-          <h3 class="font-mono text-xl font-bold">{group.title}</h3>
-          <div class={`grid gap-5 ${group.projects.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
+        <div key={group.title} class="flex flex-col gap-3 pt-7">
+          <h3 class="font-mono text-lg font-semibold">{group.title}</h3>
+          <div class="border-b border-line">
             {group.projects.map((project) => (
-              <Card
-                key={project.slug}
-                project={project}
-                wide={group.projects.length === 1}
-                onOpen={setSelected}
-              />
+              <Row key={project.slug} project={project} onOpen={setSelected} />
             ))}
           </div>
         </div>

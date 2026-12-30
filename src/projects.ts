@@ -441,14 +441,9 @@ export const groups: ProjectGroup[] = [
         name: "This Website",
         summary: "The portfolio site you are currently viewing.",
         intro:
-          "Built with Preact and Tailwind, with a live background of shaded triangles, responsive layout and dark mode.",
+          "Built with Preact and Tailwind, in the same cream and black as my desktop, with a layout that fits phones and a dark mode.",
         tags: ["TypeScript", "Preact", "Tailwind"],
-        builtWith: ["TypeScript", "Preact", "Tailwind", "Vite", "Delaunator", "GitHub Actions"],
-        image: {
-          src: "projects/website.webp",
-          alt: "The top of this site in dark mode, with a name, a photo and a background of shaded triangles",
-        },
-        show: "top",
+        builtWith: ["TypeScript", "Preact", "Tailwind", "Vite", "GitHub Actions"],
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "First version", value: "2025" },
@@ -456,9 +451,9 @@ export const groups: ProjectGroup[] = [
         ],
         sections: [
           {
-            title: "The background",
+            title: "The look",
             text: [
-              "The surface behind this page isn't a picture. The site scatters points, joins them into triangles with an algorithm called Delaunay triangulation, and slowly raises and lowers them. Each face is shaded by how it tilts, and a warm light follows your pointer. It's different every time you load the page.",
+              "The cream, the black and the main font come straight from the settings of my Linux desktop, where the same colors run through the bar, the terminal and the code editor. Corners are square, lines are thin and nothing moves.",
             ],
           },
           {

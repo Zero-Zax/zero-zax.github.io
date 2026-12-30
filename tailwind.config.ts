@@ -10,24 +10,18 @@ export default {
     extend: {
       colors: {
         ground: color("ground"),
-        panel: color("panel"),
+        raised: color("raised"),
         ink: color("ink"),
         soft: color("soft"),
         line: color("line"),
-        chip: color("chip"),
-        accent: color("accent"),
+        // The same in light and dark, for the top bar, footer and pictures.
+        black: "#0c0b09",
+        cream: { DEFAULT: "#fce0ae", bright: "#ffecca", dim: "#9a8b72" },
       },
       fontFamily: {
         sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
       },
-      keyframes: {
-        rise: {
-          from: { transform: "translateY(12px)", opacity: "0" },
-          to: { transform: "none", opacity: "1" },
-        },
-      },
-      animation: { rise: "rise .5s ease-out both" },
     },
   },
   plugins: [],

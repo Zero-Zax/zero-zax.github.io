@@ -20,28 +20,28 @@ export default function ProjectPopup({ project, onClose }: { project: Project; o
         if (event.target === dialogRef.current) dialogRef.current?.close();
       }}
       aria-label={project.name}
-      class="p-0 w-[92vw] max-w-[620px] max-h-[88vh] overflow-y-auto rounded-2xl border border-line bg-panel text-ink backdrop:bg-black/70 animate-rise"
+      class="p-0 w-[92vw] max-w-[620px] max-h-[88vh] overflow-y-auto border border-soft bg-ground text-ink backdrop:bg-black/70"
     >
-      <div class="relative h-52 sm:h-72 bg-chip">
+      <div class="relative h-52 sm:h-72 bg-raised border-b border-line">
         <Cover project={project} eager />
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
           aria-label="Close"
-          class="absolute top-3 right-3 w-11 h-11 flex items-center justify-center rounded-full bg-[#15101f]/85 hover:bg-[#15101f] text-white"
+          class="absolute top-0 right-0 border-t-0 border-r-0 w-11 h-11 flex items-center justify-center border border-cream-dim bg-black text-cream hover:bg-cream hover:text-black"
         >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
       </div>
       <div class="flex flex-col gap-4 p-5 sm:p-7">
         <div class="flex flex-wrap items-center gap-3">
-          <h2 class="font-mono text-2xl font-bold">{project.name}</h2>
+          <h2 class="font-mono text-xl font-semibold">{project.name}</h2>
           {project.status && <Status>{project.status}</Status>}
         </div>
-        <p class="text-lg font-semibold">{project.summary}</p>
-        <p class="text-soft leading-relaxed">{project.intro}</p>
+        <p class="font-semibold">{project.summary}</p>
+        <p class="leading-relaxed">{project.intro}</p>
         <Stats project={project} />
         <Tags tags={project.tags} />
         <div class="flex flex-wrap gap-3 pt-2">

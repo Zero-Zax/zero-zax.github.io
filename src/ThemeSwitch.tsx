@@ -27,7 +27,7 @@ export default function ThemeSwitch() {
       aria-label="Dark mode"
       title={dark ? "Switch to light" : "Switch to dark"}
       onClick={change}
-      class="relative shrink-0 flex items-center justify-between w-16 h-8 px-2 rounded-full border border-line bg-chip text-soft"
+      class="relative shrink-0 flex items-center justify-between w-16 h-8 px-2 border border-cream-dim text-cream"
     >
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" fill="currentColor" />
@@ -39,9 +39,7 @@ export default function ThemeSwitch() {
       {/* The knob covers the icon of the theme you're in. */}
       <span
         aria-hidden="true"
-        class={`absolute top-[3px] left-[3px] w-6 h-6 rounded-full bg-accent transition-transform duration-200 ${
-          dark ? "translate-x-8" : ""
-        }`}
+        class={`absolute top-[3px] left-[3px] w-6 h-6 bg-cream ${dark ? "translate-x-8" : ""}`}
       />
     </button>
   );
