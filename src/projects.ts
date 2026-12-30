@@ -33,6 +33,8 @@ export type Project = {
   builtWith?: string[];
   /** The main picture. Without one, the card and page show the name. */
   image?: Picture;
+  /** A different picture for the list and the pop-up, a file in public/projects. */
+  cover?: string;
   /** "cover" (the default) fills the card. "contain" is for icons. */
   fit?: "contain" | "cover";
   /** Which part to keep when the picture is cropped. */
@@ -204,6 +206,7 @@ export const groups: ProjectGroup[] = [
           caption:
             "A right-click menu, the keyboard with its extra keys, and a desktop app filling the phone. Taken on an Android emulator.",
         },
+        cover: "projects/zdesk-icon.svg",
         status: "In progress",
         facts: [
           { label: "Type", value: "Personal project" },
