@@ -31,7 +31,6 @@ function Footer() {
   return (
     <footer id="contact" class="bg-black text-cream dark:border-t border-line">
       <div class="flex flex-col sm:flex-row sm:items-center gap-x-8 gap-y-3 max-w-[1040px] mx-auto px-4 py-9">
-        <p class="mr-auto font-mono font-semibold text-cream-bright">Get in touch</p>
         {contact.map((item) => (
           <a
             key={item.href}
