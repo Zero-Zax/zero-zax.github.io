@@ -267,10 +267,10 @@ export const groups: ProjectGroup[] = [
         tags: ["Python", "OpenCV", "NumPy", "FFmpeg"],
         builtWith: ["Python", "OpenCV", "NumPy", "SciPy", "FFmpeg", "yt-dlp"],
         image: {
-          src: "projects/vod-analyzer.webp",
-          alt: "A grid of the numbers 1 to 36 in the game's ammo counter font",
+          src: "projects/vod-analyzer-recoil.webp",
+          alt: "A player firing the SHAK-50 in THE FINALS, with their hand movement drawn shot by shot on the right and a graph of gun kick, hand and aim below",
           caption:
-            "The number templates it uses to read one weapon's ammo counter, averaged from real frames.",
+            "One 20-shot SHAK-50 spray. On the right, the path the player's hand took, one dot per shot. Below, how far the gun kicked up, how far the hand pulled down and where the aim ended up. The hand movement is worked out from how the view moves.",
         },
         status: "In progress",
         facts: [
@@ -292,6 +292,7 @@ export const groups: ProjectGroup[] = [
               "Read the ammo: match the counter against templates on every frame, so each shot gets an exact time.",
               "Track the camera: measure how far the view moves between frames with optical flow, at 60 frames a second.",
               "Group the shots: join them into sprays and work out recoil control and flicks for each one.",
+              "Split the recoil: separate the gun's kick from the hand's correction, and draw the hand's path beside the player's screen.",
               "Follow the target: use the enemy health bar and hit markers to tell where the aim should have been.",
               "Compare: turn pixels into degrees, run the statistics and build a report with charts and clips.",
             ],
