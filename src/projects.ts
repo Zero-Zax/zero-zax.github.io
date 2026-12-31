@@ -475,7 +475,7 @@ export const groups: ProjectGroup[] = [
           {
             title: "The look",
             text: [
-              "The cream, the black and the main font come straight from the settings of my Linux desktop, where the same colors run through the bar, the terminal and the code editor. Corners are square, lines are thin and nothing moves.",
+              "The cream, the black and the main font come straight from the settings of my Linux desktop, where the same colors run through the bar, the terminal and the code editor. Corners are square and lines are thin.",
             ],
           },
           {

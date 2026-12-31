@@ -35,6 +35,13 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* Links to a part of the page glide there. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* The page behind an open pop-up stays put. */
 html:has(dialog[open]) {
   overflow: hidden;

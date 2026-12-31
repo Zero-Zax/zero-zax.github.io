@@ -1,6 +1,6 @@
 import { hydrate, render } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { flashOnClick } from "./flash";
+import { flashOnClick, flashSections } from "./flash";
 import Home from "./Home";
 import ProjectPage from "./ProjectPage";
 import { isPreview, projectAt, projectHref } from "./paths";
@@ -40,6 +40,7 @@ if (typeof window !== "undefined") {
   } else {
     hydrate(<Page address={location.pathname} />, app);
   }
+  flashSections();
 }
 
 /** Runs during the build and writes one HTML file for each page. */
