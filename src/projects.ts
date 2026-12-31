@@ -202,7 +202,7 @@ export const groups: ProjectGroup[] = [
           src: "projects/zdesk-app.webp",
           alt: "Three ZDesk screens: the list of windows and apps on the PC, a PC browser showing a Wikipedia page fitted to the phone, and the app switcher",
           caption:
-            "The PC's windows and apps, a PC browser open on the phone, and the switcher. The list and the switcher show a sample PC.",
+            "The PC's windows and apps, a PC browser open on an emulated phone, and the switcher. The list and the switcher show a sample PC.",
         },
         status: "In progress",
         facts: [
