@@ -460,6 +460,12 @@ export const groups: ProjectGroup[] = [
           "Built with Preact and Tailwind, in the same cream and black as my desktop, with a layout that fits phones and a dark mode.",
         tags: ["TypeScript", "Preact", "Tailwind"],
         builtWith: ["TypeScript", "Preact", "Tailwind", "Vite", "GitHub Actions"],
+        image: {
+          src: "projects/website.webp",
+          alt: "This site's home page in cream and black, with a photo of Zack Kingston and the SEIZE project below",
+          caption: "The home page in its light theme.",
+        },
+        show: "top",
         facts: [
           { label: "Type", value: "Personal project" },
           { label: "First version", value: "2025" },
@@ -484,6 +490,13 @@ export const groups: ProjectGroup[] = [
           {
             label: "Source on GitHub",
             href: "https://github.com/Zero-Zax/zero-zax.github.io",
+          },
+        ],
+        gallery: [
+          {
+            src: "projects/website-dark.webp",
+            alt: "The same home page in black with cream text",
+            caption: "The same page in the dark theme.",
           },
         ],
       },
