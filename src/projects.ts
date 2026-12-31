@@ -200,9 +200,9 @@ export const groups: ProjectGroup[] = [
         ],
         image: {
           src: "projects/zdesk-app.webp",
-          alt: "Three ZDesk screens: the list of windows and apps on the PC, the switcher for apps on the phone, and the pairing screen",
+          alt: "Three ZDesk screens: the list of windows and apps on the PC, a PC browser showing a Wikipedia page fitted to the phone, and the app switcher",
           caption:
-            "The app's own screens: your PC's windows and apps, the switcher, and pairing. The PC and its windows here are sample data.",
+            "The PC's windows and apps, a PC browser open on the phone, and the switcher. The list and the switcher show a sample PC.",
         },
         status: "In progress",
         facts: [
@@ -321,8 +321,8 @@ export const groups: ProjectGroup[] = [
         builtWith: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite"],
         image: {
           src: "projects/snazzy-app.webp",
-          alt: "SnazZy's library of six classic books, beside Alice's Adventures in Wonderland open as a two-page spread",
-          caption: "The library, and a two-page spread on a wide screen, with public-domain books.",
+          alt: "Three SnazZy screens: a library of classic books, and a page of Alice's Adventures in Wonderland in the paper and dark themes",
+          caption: "The library, and a page in the paper and dark themes, with public-domain books.",
         },
         facts: [
           { label: "Type", value: "Personal project" },
@@ -356,9 +356,9 @@ export const groups: ProjectGroup[] = [
         ],
         gallery: [
           {
-            src: "projects/snazzy-dark.webp",
-            alt: "SnazZy's library and a page of Alice's Adventures in Wonderland in the dark theme",
-            caption: "The same library and a page in the dark theme.",
+            src: "projects/snazzy-spread.webp",
+            alt: "SnazZy's library beside Alice's Adventures in Wonderland open as a two-page spread",
+            caption: "On a wide screen, a book opens as a two-page spread.",
           },
         ],
       },
@@ -624,6 +624,11 @@ Exported to: selected.json`,
           "scikit-learn",
           "PyTorch",
         ],
+        image: {
+          src: "projects/codepop.webp",
+          alt: "Two CodePop screens: customizing a drink, with sizes and sodas to pick, and the drink menu",
+          caption: "Customizing a drink, and the drink menu.",
+        },
         status: "Team project",
         stats: [
           { value: "6", label: "people on the team" },
