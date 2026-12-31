@@ -29,7 +29,7 @@ function OpenLink({ project, onOpen, class: classes }: { project: Project; onOpe
 
 function Row({ project, onOpen }: { project: Project; onOpen: Open }) {
   return (
-    <article class="group relative grid sm:grid-cols-[240px_minmax(0,1fr)] md:grid-cols-[300px_minmax(0,1fr)] gap-x-7 gap-y-4 py-6 border-t border-line">
+    <article data-flash class="group relative grid sm:grid-cols-[240px_minmax(0,1fr)] md:grid-cols-[300px_minmax(0,1fr)] gap-x-7 gap-y-4 py-6 border-t border-line">
       <div class="h-48 sm:h-[150px] md:h-[180px] border border-line bg-raised">
         <Cover project={project} />
       </div>

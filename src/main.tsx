@@ -1,5 +1,6 @@
 import { hydrate, render } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import { flashOnClick } from "./flash";
 import Home from "./Home";
 import ProjectPage from "./ProjectPage";
 import { isPreview, projectAt, projectHref } from "./paths";
@@ -31,6 +32,7 @@ function Preview() {
 }
 
 if (typeof window !== "undefined") {
+  flashOnClick();
   const app = document.getElementById("app")!;
   if (isPreview) {
     app.replaceChildren();
